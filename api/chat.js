@@ -50,8 +50,8 @@ module.exports = async function handler(req, res) {
         "HTTP-Referer": "https://vercel.app",
         "X-Title": "Banding Kirim DHL vs FedEx",
       },
-      body: JSON.stringify({
-        model,
+            body: JSON.stringify({
+        models: model.split(",").map((s) => s.trim()).filter(Boolean),
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
         temperature: 0.5,
         max_tokens: 900,
